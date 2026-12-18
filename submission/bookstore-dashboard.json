@@ -1,7 +1,7 @@
 {
   "id": null,
   "uid": "bookstore-monitoring",
-  "title": "Bookstore Monitoring Dashboard",
+  "title": "Online Bookstore Monitoring",
   "tags": ["bookstore", "prometheus", "monitoring"],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -10,7 +10,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "Total HTTP Request Rate",
+      "title": "HTTP Request Rate",
       "type": "timeseries",
       "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
       "datasource": {"type": "prometheus", "uid": "prometheus"},
@@ -18,19 +18,19 @@
     },
     {
       "id": 2,
-      "title": "HTTP 5xx Error Rate",
+      "title": "HTTP Requests by Status Code",
       "type": "timeseries",
       "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
       "datasource": {"type": "prometheus", "uid": "prometheus"},
-      "targets": [{"expr": "sum(rate(http_requests_total{status_code=~\"5..\"}[5m]))", "legendFormat": "5xx/sec", "refId": "A"}]
+      "targets": [{"expr": "sum by (status_code) (http_requests_total)", "legendFormat": "{{status_code}}", "refId": "A"}]
     },
     {
       "id": 3,
-      "title": "HTTP 5xx Error Percentage",
+      "title": "Backend CPU Usage",
       "type": "timeseries",
       "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
       "datasource": {"type": "prometheus", "uid": "prometheus"},
-      "targets": [{"expr": "100 * sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)", "legendFormat": "5xx %", "refId": "A"}]
+      "targets": [{"expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"bookstore\", container!=\"\", container!=\"POD\"}[5m]))", "legendFormat": "CPU cores", "refId": "A"}]
     },
     {
       "id": 4,
