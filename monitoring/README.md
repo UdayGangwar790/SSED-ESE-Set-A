@@ -61,7 +61,7 @@ Panels:
 4. Backend Availability
 
 Dashboard JSON:
-grafana/dashboards/bookstore-dashboard.json
+monitoring/grafana/dashboards/bookstore-dashboard.json
 
 ## 6. Alert configuration
 
